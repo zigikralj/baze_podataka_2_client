@@ -13,17 +13,23 @@ body {
 }
 
 .container {
-  min-height: 100vh;
+  min-block-size: 100dvb;
+  inline-size: min(100%, 1160px);
+  margin-inline: auto;
   display: grid;
-  place-items: center;
-  align-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  align-content: safe center;
+  justify-items: center;
   gap: 1.5rem;
-  padding: 1.5rem 1rem;
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
 }
 
 .card {
-  width: 100%;
-  max-width: 560px;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  min-inline-size: 0;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
   border-radius: 0.75rem;
