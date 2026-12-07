@@ -1,0 +1,74 @@
+# Naziv GitHub Actions workflow-a koji se prikazuje u kartici Actions na GitHub-u
+name: Deploy to GitHub Pages
+
+# Okidači (triggers): workflow se pokreće automatski pri svakom push-u na "main" granu
+# ili ručno iz GitHub interfejsa (workflow_dispatch)
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Dozvole za GITHUB_TOKEN: čitanje koda, pisanje na GitHub Pages i OIDC token za bezbedno objavljivanje
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Kontrola paralelnog izvršavanja: u grupi "pages" sme da radi samo jedno pokretanje,
+# a ako stigne novo, prethodno koje je u toku se automatski prekida
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+# Definicija poslova (jobs) koji se izvršavaju u okviru workflow-a
+jobs:
+  # Posao za izgradnju (build) aplikacije na najnovijem Ubuntu okruženju
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Preuzima izvorni kod iz repozitorijuma
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Postavlja Node.js verziju 22 i uključuje keširanje npm paketa radi bržeg pokretanja
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      # Instalira zavisnosti tačno prema package-lock.json fajlu (čista instalacija)
+      - name: Install dependencies
+        run: npm ci
+
+      # Konfiguriše GitHub Pages i obezbeđuje potrebne podatke (kao što je osnovna putanja)
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Gradi produkcionu verziju projekta uz promenljive okruženja za osnovnu putanju i URL API-ja
+      - name: Build project
+        run: npm run build
+        env:
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || secrets.VITE_API_BASE_URL }}
+
+      # Otprema izgrađeni "./dist" direktorijum kao artefakt spreman za objavljivanje
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./dist"
+
+  # Posao za objavljivanje (deploy) na GitHub Pages; pokreće se tek nakon uspešnog "build" posla
+  deploy:
+    # Ciljno okruženje za objavljivanje i URL objavljene aplikacije
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      # Objavljuje prethodno otpremljeni artefakt na GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

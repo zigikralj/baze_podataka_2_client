@@ -1,0 +1,240 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background-color: #f3f4f6;
+}
+
+.container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-block-end: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+button {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  border-radius: 0.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #767676;
+  background-color: #ffffff;
+  color: inherit;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+input:user-invalid {
+  border-color: #b91c1c;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #0b57d0;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0945a8;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.result,
+.error {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.result {
+  background-color: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-weight: 600;
+}
+
+.error {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.table-wrapper {
+  margin-block-start: 1rem;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(420px, 60vh);
+  container-type: inline-size;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.table-wrapper:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  --label-1: 'Name';
+  --label-2: 'Email';
+}
+
+.users-table th,
+.users-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.users-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.users-table thead th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.users-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: #ffffff;
+  font-weight: 600;
+}
+
+.users-table tbody tr:last-child th,
+.users-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-empty {
+  color: #6b7280;
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+}
+
+@container (width < 400px) {
+  .users-table,
+  .users-table thead,
+  .users-table tbody,
+  .users-table tr,
+  .users-table th,
+  .users-table td {
+    display: block;
+  }
+
+  .users-table thead {
+    display: none;
+  }
+
+  .users-table tbody tr:not(.table-empty-row) {
+    border-bottom: 1px solid #d1d5db;
+  }
+
+  .users-table tbody tr:not(.table-empty-row):last-child {
+    border-bottom: 0;
+  }
+
+  .users-table tbody tr:not(.table-empty-row) th,
+  .users-table tbody tr:not(.table-empty-row) td {
+    border-bottom: 0;
+  }
+
+  .users-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .users-table tbody tr:not(.table-empty-row) td {
+    overflow-wrap: anywhere;
+  }
+
+  .users-table tbody tr:not(.table-empty-row) td:nth-child(2)::before {
+    content: var(--label-2) ': ';
+    font-weight: 600;
+    color: #4b5563;
+  }
+}
